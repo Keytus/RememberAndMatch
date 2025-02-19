@@ -30,11 +30,11 @@
          <children>
             <VBox prefHeight="600.0" prefWidth="800.0">
                <children>
-                  <HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="800.0">
+                  <HBox alignment="CENTER_RIGHT" prefHeight="75.0" prefWidth="800.0">
                      <children>
                         <Button mnemonicParsing="false" onAction="#onRefreshBtnClicked" text="Refresh">
                            <HBox.margin>
-                              <Insets right="20.0" />
+                              <Insets right="30.0" />
                            </HBox.margin>
                         </Button>
                      </children></HBox>

@@ -8,5 +8,6 @@ module com.app.rememberandmatch {
     opens com.app.rememberandmatch to javafx.fxml;
     exports com.app.rememberandmatch;
     exports com.app.rememberandmatch.controller;
+    exports com.app.rememberandmatch.service;
     opens com.app.rememberandmatch.controller to javafx.fxml;
 }

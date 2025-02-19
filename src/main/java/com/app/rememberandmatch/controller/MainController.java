@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
@@ -17,6 +18,8 @@ public class MainController {
     private final Integer wordCount = 5;
     private final List<Button> leftButtons = new ArrayList<>();
     private final List<Button> rightButtons = new ArrayList<>();
+    private Button leftPickedBtn = null;
+    private Button rightPickedBtn = null;
 
     @FXML
     private Group startGroup;
@@ -38,6 +41,9 @@ public class MainController {
             Button leftButton = new Button();
             Button rightButton = new Button();
 
+            leftButton.setOnMouseClicked(this::leftBtnClicked);
+            rightButton.setOnMouseClicked(this::rightBtnClicked);
+
             setButtonsStyle(leftButton);
             setButtonsStyle(rightButton);
 
@@ -58,11 +64,16 @@ public class MainController {
 
     @FXML
     public void onRefreshBtnClicked(){
+        leftPickedBtn = null;
+        rightPickedBtn = null;
+        for (Button button: leftButtons) if (!button.isVisible()) button.setVisible(true);
+        for (Button button: rightButtons) if (!button.isVisible()) button.setVisible(true);
         rotateWords();
     }
 
     private void setButtonsStyle(Button button){
         button.setPrefSize(250, 50);
+        button.setStyle("-fx-focus-color: green;");
         VBox.setMargin(button, new Insets(20, 0, 20, 0));
     }
 
@@ -81,4 +92,31 @@ public class MainController {
         }
     }
 
+    private void leftBtnClicked(MouseEvent mouseEvent) {
+        leftPickedBtn = (Button) mouseEvent.getSource();
+
+        if (rightPickedBtn != null){
+            if (MainApplication.dictionary.get(leftPickedBtn.getText()).equals(rightPickedBtn.getText())){
+                leftPickedBtn.setVisible(false);
+                rightPickedBtn.setVisible(false);
+            }
+            else {
+                rightPickedBtn = null;
+            }
+        }
+    }
+
+    private void rightBtnClicked(MouseEvent mouseEvent) {
+        rightPickedBtn = (Button) mouseEvent.getSource();
+
+        if (leftPickedBtn != null){
+            if (MainApplication.dictionary.get(leftPickedBtn.getText()).equals(rightPickedBtn.getText())){
+                leftPickedBtn.setVisible(false);
+                rightPickedBtn.setVisible(false);
+            }
+            else {
+                leftPickedBtn = null;
+            }
+        }
+    }
 }
