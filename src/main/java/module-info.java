@@ -1,8 +1,12 @@
 module com.app.rememberandmatch {
     requires javafx.controls;
     requires javafx.fxml;
+    requires lombok;
+    requires com.fasterxml.jackson.databind;
 
 
     opens com.app.rememberandmatch to javafx.fxml;
     exports com.app.rememberandmatch;
+    exports com.app.rememberandmatch.controller;
+    opens com.app.rememberandmatch.controller to javafx.fxml;
 }
