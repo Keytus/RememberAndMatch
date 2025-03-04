@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.app.rememberandmatch.controller.DictionaryController">
+   <children>
+      <Group fx:id="mainGroup">
+         <children>
+            <HBox alignment="CENTER_RIGHT" prefHeight="75.0" prefWidth="800.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#onBackBtnClicked" text="Back">
+                     <HBox.margin>
+                        <Insets right="30.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+            <TableView fx:id="dictionaryTable" layoutX="100.0" layoutY="75.0" prefHeight="450.0" prefWidth="600.0">
+              <columns>
+                <TableColumn fx:id="engColumn" prefWidth="300.0" text="Eng" />
+                <TableColumn fx:id="ruColumn" prefWidth="300.0" text="Ru" />
+              </columns>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT" layoutY="525.0" prefHeight="75.0" prefWidth="800.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#onDeleteBtnClicked" text="Delete">
+                     <HBox.margin>
+                        <Insets right="30.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#onAddBtnClicked" text="Add">
+                     <HBox.margin>
+                        <Insets right="30.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </Group>
+      <Group fx:id="addGroup" layoutX="350.0" layoutY="200.0" visible="false">
+         <children>
+            <VBox layoutX="-61.0" prefHeight="150.0" prefWidth="250.0" style="-fx-background-color: black;">
+               <children>
+                  <TextField fx:id="engField" promptText="Eng">
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" top="20.0" />
+                     </VBox.margin>
+                  </TextField>
+                  <TextField fx:id="ruField" promptText="Ru">
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" top="10.0" />
+                     </VBox.margin>
+                  </TextField>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#onCancelBtnClicked" text="Cancel">
+                           <HBox.margin>
+                              <Insets right="50.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button mnemonicParsing="false" onAction="#onConfirmBtnClicked" text="Confirm">
+                           <HBox.margin>
+                              <Insets left="5.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets></VBox>
+         </children>
+      </Group>
+   </children>
+</AnchorPane>

@@ -32,6 +32,11 @@
                <children>
                   <HBox alignment="CENTER_RIGHT" prefHeight="75.0" prefWidth="800.0">
                      <children>
+                        <Button mnemonicParsing="false" onAction="#onDictionaryBtnClicked" text="Dictionary">
+                           <HBox.margin>
+                              <Insets right="20.0" />
+                           </HBox.margin>
+                        </Button>
                         <Button mnemonicParsing="false" onAction="#onRefreshBtnClicked" text="Refresh">
                            <HBox.margin>
                               <Insets right="30.0" />
