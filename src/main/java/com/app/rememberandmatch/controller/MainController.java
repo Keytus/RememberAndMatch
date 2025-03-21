@@ -1,6 +1,8 @@
 package com.app.rememberandmatch.controller;
 
 import com.app.rememberandmatch.MainApplication;
+import com.app.rememberandmatch.exception.NotEnouthWordsException;
+import com.app.rememberandmatch.exception.handler.GlobalExceptionHandler;
 import com.app.rememberandmatch.model.Word;
 import com.app.rememberandmatch.util.FileWorker;
 import javafx.fxml.FXML;
@@ -55,7 +57,6 @@ public class MainController {
             leftButtons.add(leftButton);
             rightButtons.add(rightButton);
         }
-
         rotateWords();
     }
 
@@ -86,6 +87,15 @@ public class MainController {
     }
 
     private void rotateWords(){
+        try {
+            if (MainApplication.dictionaryService.dictionary.size() < wordCount) throw new NotEnouthWordsException();
+        } catch (NotEnouthWordsException e) {
+            for (Button leftBtn: leftButtons) leftBtn.setText(null);
+            for (Button rightBtn: rightButtons) rightBtn.setText(null);
+            GlobalExceptionHandler.handleNotEnouthWords();
+            return;
+        }
+
         List<Word> randomWordsPickSet = MainApplication.dictionaryService.dictionary.stream()
                 .collect(Collectors.collectingAndThen(Collectors.toList(), collected -> {
                     Collections.shuffle(collected);
@@ -97,13 +107,10 @@ public class MainController {
         Collections.shuffle(randomLeftButtonPickSet);
         Collections.shuffle(randomRightButtonPickSet);
 
-        if (randomWordsPickSet.size() >= wordCount){
-            for(int i=0; i<wordCount; i++){
-                leftButtons.get(randomLeftButtonPickSet.get(i)).setText(randomWordsPickSet.get(i).getEng());
-                rightButtons.get(randomRightButtonPickSet.get(i)).setText(randomWordsPickSet.get(i).getRu());
-            }
+        for(int i=0; i<wordCount; i++){
+            leftButtons.get(randomLeftButtonPickSet.get(i)).setText(randomWordsPickSet.get(i).getEng());
+            rightButtons.get(randomRightButtonPickSet.get(i)).setText(randomWordsPickSet.get(i).getRu());
         }
-        else throw new RuntimeException("Not enouth words");
     }
 
     private void leftBtnClicked(MouseEvent mouseEvent) {

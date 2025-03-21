@@ -10,5 +10,6 @@ module com.app.rememberandmatch {
     exports com.app.rememberandmatch.controller;
     exports com.app.rememberandmatch.service;
     exports com.app.rememberandmatch.model;
+    exports com.app.rememberandmatch.exception;
     opens com.app.rememberandmatch.controller to javafx.fxml;
 }

@@ -1,21 +1,18 @@
 package com.app.rememberandmatch.controller;
 
 import com.app.rememberandmatch.MainApplication;
+import com.app.rememberandmatch.exception.DuplicatedWordException;
+import com.app.rememberandmatch.exception.EmptyFieldException;
+import com.app.rememberandmatch.exception.handler.GlobalExceptionHandler;
 import com.app.rememberandmatch.model.Word;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
-import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.MapValueFactory;
 import javafx.scene.control.cell.PropertyValueFactory;
-
-import java.util.Map;
-import java.util.Set;
 
 public class DictionaryController {
     private Word selectedWord;
@@ -46,9 +43,7 @@ public class DictionaryController {
     public void initialize() {
 
         TableView.TableViewSelectionModel<Word> selectionModel = dictionaryTable.getSelectionModel();
-        selectionModel.selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            selectedWord = newValue;
-        });
+        selectionModel.selectedItemProperty().addListener((observable, oldValue, newValue) -> selectedWord = newValue);
 
         wordObservableList.addAll(MainApplication.dictionaryService.dictionary);
 
@@ -82,27 +77,33 @@ public class DictionaryController {
         addGroup.setVisible(false);
         mainGroup.setDisable(false);
 
-        engField.setText("");
-        ruField.setText("");
+        engField.clear();
+        ruField.clear();
     }
 
     @FXML
-    public void onConfirmBtnClicked() {
+    public void onConfirmBtnClicked(){
+        try {
+            if (!engField.getText().isEmpty() && !ruField.getText().isEmpty()) {
+                Word word = Word.builder()
+                        .eng(engField.getText())
+                        .ru(ruField.getText())
+                        .build();
+                if (!MainApplication.dictionaryService.addWord(word)) throw new DuplicatedWordException();
+                wordObservableList.add(word);
 
-        if (!engField.getText().equals("") && !ruField.getText().equals("")) {
-            Word word = Word.builder()
-                    .eng(engField.getText())
-                    .ru(ruField.getText())
-                    .build();
-            MainApplication.dictionaryService.dictionary.add(word);
-            wordObservableList.add(word);
+                addGroup.setVisible(false);
+                mainGroup.setDisable(false);
 
-            addGroup.setVisible(false);
-            mainGroup.setDisable(false);
-
-            engField.setText("");
-            ruField.setText("");
+                engField.setText("");
+                ruField.setText("");
+            }
+            else throw new EmptyFieldException();
+        } catch (EmptyFieldException e) {
+            GlobalExceptionHandler.handleEmptyField();
+        } catch (DuplicatedWordException e){
+            GlobalExceptionHandler.handleDuplicatedWord();
         }
-        else throw new RuntimeException("Empty field/fields");
+
     }
 }

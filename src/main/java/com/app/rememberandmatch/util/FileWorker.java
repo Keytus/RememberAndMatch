@@ -1,14 +1,12 @@
 package com.app.rememberandmatch.util;
 
 import com.app.rememberandmatch.model.Word;
-import lombok.experimental.UtilityClass;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.experimental.UtilityClass;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @UtilityClass
 public class FileWorker {
