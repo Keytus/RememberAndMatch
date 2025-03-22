@@ -6,7 +6,6 @@ import com.app.rememberandmatch.exception.handler.GlobalExceptionHandler;
 import com.app.rememberandmatch.model.Word;
 import com.app.rememberandmatch.util.FileWorker;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
@@ -48,9 +47,6 @@ public class MainController {
             leftButton.setOnMouseClicked(this::leftBtnClicked);
             rightButton.setOnMouseClicked(this::rightBtnClicked);
 
-            setButtonsStyle(leftButton);
-            setButtonsStyle(rightButton);
-
             leftVBox.getChildren().add(leftButton);
             rightVBox.getChildren().add(rightButton);
 
@@ -78,12 +74,6 @@ public class MainController {
     @FXML
     public void onDictionaryBtnClicked() {
         MainApplication.sceneManager.changeSceneToDictionary();
-    }
-
-    private void setButtonsStyle(Button button){
-        button.setPrefSize(250, 50);
-        button.setStyle("-fx-focus-color: green;");
-        VBox.setMargin(button, new Insets(20, 0, 20, 0));
     }
 
     private void rotateWords(){

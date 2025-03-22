@@ -20,7 +20,7 @@ public class ErrorController {
 
     @FXML
     public void initialize() {
-        imageView.setImage(new Image("com/app/rememberandmatch/static/error.png"));
+        imageView.setImage(new Image("com/app/rememberandmatch/static/megumin3.jpg"));
     }
 
     @FXML

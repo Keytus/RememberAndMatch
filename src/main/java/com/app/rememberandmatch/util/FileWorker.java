@@ -1,5 +1,6 @@
 package com.app.rememberandmatch.util;
 
+import com.app.rememberandmatch.exception.handler.GlobalExceptionHandler;
 import com.app.rememberandmatch.model.Word;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.experimental.UtilityClass;
@@ -17,15 +18,16 @@ public class FileWorker {
         try {
             return mapper.readValue(dictionaryFile, mapper.getTypeFactory().constructCollectionType(List.class, Word.class));
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            GlobalExceptionHandler.handleUnexpectedException(e);
+            return List.of();
         }
     }
 
     public void writeDictionary(List<Word> dictionary){
         try  {
             mapper.writeValue(dictionaryFile, dictionary);
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
+        } catch (IOException e) {
+            GlobalExceptionHandler.handleUnexpectedException(e);
         }
     }
 }

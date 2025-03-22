@@ -1,0 +1,9 @@
+VBox {
+    -fx-spacing: 40;
+}
+
+.button{
+    -fx-background-color: white;
+    -fx-pref-height:50;
+    -fx-pref-width:250;
+}
