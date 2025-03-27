@@ -1,20 +1,15 @@
 plugins {
-  id 'java'
   id 'application'
   id 'org.javamodularity.moduleplugin' version '1.8.12'
-  id 'org.openjfx.javafxplugin' version '0.0.13'
+  id 'org.openjfx.javafxplugin' version '0.1.0'
   id 'org.beryx.jlink' version '2.25.0'
 }
 
 group 'com.app'
-version '0.1'
+version '0.2'
 
 repositories {
   mavenCentral()
-}
-
-ext {
-  junitVersion = '5.9.2'
 }
 
 configurations {
@@ -23,13 +18,14 @@ configurations {
   }
 }
 
-tasks.withType(JavaCompile).configureEach {
-  options.encoding = 'UTF-8'
+application {
+  mainClass = 'com.app.rememberandmatch.MainApplication'
 }
 
-application {
-  mainModule = 'com.app.rememberandmatch'
-  mainClass = 'com.app.rememberandmatch.MainApplication'
+jar {
+  manifest {
+    attributes 'Main-Class': application.mainClass
+  }
 }
 
 javafx {
@@ -40,13 +36,12 @@ javafx {
 dependencies {
   implementation 'org.projectlombok:lombok:1.18.36'
   implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.2'
-  implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2'
   compileOnly 'org.projectlombok:lombok:1.18.36'
   annotationProcessor 'org.projectlombok:lombok:1.18.36'
-  testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
-  testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
 }
 
-test {
-  useJUnitPlatform()
+jlink {
+  launcher {
+    name = 'RememberAndMatch'
+  }
 }

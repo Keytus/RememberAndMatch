@@ -56,6 +56,7 @@ public class DictionaryController {
     @FXML
     public void onBackBtnClicked() {
         MainApplication.sceneManager.changeSceneToMain();
+        MainApplication.sceneManager.getMainController().rotateWords();
     }
 
     @FXML

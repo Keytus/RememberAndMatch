@@ -18,6 +18,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 public class MainController {
+    private final String ACTIVE_BUTTON_STYLE_NAME = "active-button";
     private final Integer wordCount = 5;
     private final List<Button> leftButtons = new ArrayList<>();
     private final List<Button> rightButtons = new ArrayList<>();
@@ -76,7 +77,7 @@ public class MainController {
         MainApplication.sceneManager.changeSceneToDictionary();
     }
 
-    private void rotateWords(){
+    public void rotateWords(){
         try {
             if (MainApplication.dictionaryService.dictionary.size() < wordCount) throw new NotEnouthWordsException();
         } catch (NotEnouthWordsException e) {
@@ -104,30 +105,41 @@ public class MainController {
     }
 
     private void leftBtnClicked(MouseEvent mouseEvent) {
+        if (leftPickedBtn != null) leftPickedBtn.getStyleClass().remove(ACTIVE_BUTTON_STYLE_NAME);
         leftPickedBtn = (Button) mouseEvent.getSource();
+        leftPickedBtn.getStyleClass().add(ACTIVE_BUTTON_STYLE_NAME);
 
         if (rightPickedBtn != null){
             if (MainApplication.dictionaryService.matchEngToRu(leftPickedBtn.getText(), rightPickedBtn.getText())){
-                leftPickedBtn.setVisible(false);
-                rightPickedBtn.setVisible(false);
+                correctMatch();
             }
             else {
+                rightPickedBtn.getStyleClass().remove(ACTIVE_BUTTON_STYLE_NAME);
                 rightPickedBtn = null;
             }
         }
     }
 
     private void rightBtnClicked(MouseEvent mouseEvent) {
+        if (rightPickedBtn != null) rightPickedBtn.getStyleClass().remove(ACTIVE_BUTTON_STYLE_NAME);
         rightPickedBtn = (Button) mouseEvent.getSource();
+        rightPickedBtn.getStyleClass().add(ACTIVE_BUTTON_STYLE_NAME);
 
         if (leftPickedBtn != null){
             if (MainApplication.dictionaryService.matchEngToRu(leftPickedBtn.getText(), rightPickedBtn.getText())){
-                leftPickedBtn.setVisible(false);
-                rightPickedBtn.setVisible(false);
+                correctMatch();
             }
             else {
+                leftPickedBtn.getStyleClass().remove(ACTIVE_BUTTON_STYLE_NAME);
                 leftPickedBtn = null;
             }
         }
+    }
+
+    private void correctMatch(){
+        leftPickedBtn.setVisible(false);
+        leftPickedBtn.getStyleClass().remove(ACTIVE_BUTTON_STYLE_NAME);
+        rightPickedBtn.setVisible(false);
+        rightPickedBtn.getStyleClass().remove(ACTIVE_BUTTON_STYLE_NAME);
     }
 }

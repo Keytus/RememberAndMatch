@@ -12,6 +12,7 @@ public class MainApplication extends Application {
     public static final SceneManager sceneManager = new SceneManager();
     public static final DictionaryService dictionaryService = new DictionaryService();
     public static Stage stage;
+
     @Override
     public void start(Stage stage) throws IOException {
         MainApplication.stage = stage;

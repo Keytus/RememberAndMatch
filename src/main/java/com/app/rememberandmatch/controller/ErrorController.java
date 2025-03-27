@@ -8,6 +8,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 public class ErrorController {
+    private final String ERROR_IMAGE_URL = "com/app/rememberandmatch/static/megumin3.jpg";
 
     @FXML
     private ImageView imageView;
@@ -20,7 +21,7 @@ public class ErrorController {
 
     @FXML
     public void initialize() {
-        imageView.setImage(new Image("com/app/rememberandmatch/static/megumin3.jpg"));
+        imageView.setImage(new Image(ERROR_IMAGE_URL));
     }
 
     @FXML

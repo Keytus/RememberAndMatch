@@ -10,6 +10,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class GlobalExceptionHandler {
+    private final static String PATH_TO_ERROR_FXML = "fxml/error-view.fxml";
+    private final static String ERROR_ICON_URL = "com/app/rememberandmatch/static/process-error-symbolic.256x256.png";
 
     public static void handleEmptyField(){
         newErrorWindow("Empty field.");
@@ -29,7 +31,7 @@ public class GlobalExceptionHandler {
 
     private static void newErrorWindow(String message){
 
-        FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("fxml/error-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource(PATH_TO_ERROR_FXML));
         Scene errorScene;
         try {
             errorScene = new Scene(fxmlLoader.load());
@@ -42,7 +44,7 @@ public class GlobalExceptionHandler {
         Stage stage = new Stage();
         stage.setTitle("Error");
         stage.setScene(errorScene);
-        stage.getIcons().add(new Image("com/app/rememberandmatch/static/process-error-symbolic.256x256.png"));
+        stage.getIcons().add(new Image(ERROR_ICON_URL));
         stage.show();
     }
 }

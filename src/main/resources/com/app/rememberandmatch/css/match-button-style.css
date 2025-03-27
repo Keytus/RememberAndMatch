@@ -3,7 +3,10 @@ VBox {
 }
 
 .button{
-    -fx-background-color: white;
     -fx-pref-height:50;
     -fx-pref-width:250;
+}
+
+.active-button{
+    -fx-background-color: #66c90e;
 }

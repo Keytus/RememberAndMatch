@@ -37,7 +37,7 @@
                               <Insets right="20.0" />
                            </HBox.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#onRefreshBtnClicked" styleClass="gradient-dark-button" text="Refresh">
+                        <Button id="refreshBtn" mnemonicParsing="false" onAction="#onRefreshBtnClicked" styleClass="gradient-dark-button" text="Refresh">
                            <HBox.margin>
                               <Insets right="30.0" />
                            </HBox.margin>
