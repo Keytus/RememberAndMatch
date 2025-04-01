@@ -4,7 +4,6 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-
 <AnchorPane prefHeight="200.0" prefWidth="400.0" stylesheets="@../css/default-style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.app.rememberandmatch.controller.ErrorController">
    <children>
       <TextArea fx:id="textArea" editable="false" layoutX="211.0" layoutY="14.0" prefHeight="126.0" prefWidth="175.0" wrapText="true" />

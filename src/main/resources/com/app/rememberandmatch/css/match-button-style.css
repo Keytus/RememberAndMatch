@@ -5,6 +5,8 @@ VBox {
 .button{
     -fx-pref-height:50;
     -fx-pref-width:250;
+    -fx-background-color: linear-gradient(to bottom, #444, #222);
+    -fx-text-fill: F2C990;
 }
 
 .active-button{

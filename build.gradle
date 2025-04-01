@@ -20,6 +20,7 @@ configurations {
 
 application {
   mainClass = 'com.app.rememberandmatch.MainApplication'
+  mainModule = 'com.app.rememberandmatch'
 }
 
 jar {
@@ -41,7 +42,13 @@ dependencies {
 }
 
 jlink {
+  options = ['--strip-debug', '--compress', '2', '--no-header-files', '--no-man-pages']
   launcher {
     name = 'RememberAndMatch'
+  }
+  jpackage() {
+    if (org.gradle.internal.os.OperatingSystem.current().windows) {
+      imageOptions += ['--icon', 'src/main/resources/com/app/rememberandmatch/static/R_M.ico']
+    }
   }
 }

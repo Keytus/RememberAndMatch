@@ -2,10 +2,32 @@
     -fx-background-color: black;
 }
 
+.label-light{
+    -fx-text-fill: F2C990;
+}
+
 .gradient-dark-button {
     -fx-background-color: linear-gradient(to bottom, #444, #222);
-    -fx-mid-text-color: #a4a4a4;
+    -fx-text-fill: F2C990;
     -fx-border-radius: 4px;
 }
 
+.table-view .column-header-background {
 
+}
+
+.table-view .column-header {
+
+}
+
+.table-row-cell{
+
+}
+
+.table-row-cell:odd{
+
+}
+
+.table-row-cell:selected {
+
+}

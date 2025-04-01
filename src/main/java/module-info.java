@@ -3,6 +3,7 @@ module com.app.rememberandmatch {
     requires javafx.fxml;
     requires lombok;
     requires com.fasterxml.jackson.databind;
+    requires jdk.crypto.ec;
 
     opens com.app.rememberandmatch to javafx.fxml;
     opens com.app.rememberandmatch.controller to javafx.fxml;

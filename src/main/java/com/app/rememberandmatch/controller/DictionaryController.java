@@ -5,6 +5,7 @@ import com.app.rememberandmatch.exception.DuplicatedWordException;
 import com.app.rememberandmatch.exception.EmptyFieldException;
 import com.app.rememberandmatch.exception.handler.GlobalExceptionHandler;
 import com.app.rememberandmatch.model.Word;
+import com.app.rememberandmatch.util.Translator;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -13,6 +14,10 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
 
 public class DictionaryController {
     private Word selectedWord;
@@ -105,6 +110,15 @@ public class DictionaryController {
         } catch (DuplicatedWordException e){
             GlobalExceptionHandler.handleDuplicatedWord();
         }
-
+    }
+    @FXML
+    public void onTranslateBtnClicked() {
+        if (!engField.getText().isEmpty()){
+            try {
+                ruField.setText(Translator.translate("en", "ru", engField.getText()));
+            } catch (IOException | NoSuchAlgorithmException | KeyManagementException e) {
+                GlobalExceptionHandler.handleUnexpectedException(e);
+            }
+        }
     }
 }
