@@ -5,6 +5,7 @@ import com.app.rememberandmatch.exception.DuplicatedWordException;
 import com.app.rememberandmatch.exception.EmptyFieldException;
 import com.app.rememberandmatch.exception.handler.GlobalExceptionHandler;
 import com.app.rememberandmatch.model.Word;
+import com.app.rememberandmatch.util.SceneManager;
 import com.app.rememberandmatch.util.Translator;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -60,8 +61,8 @@ public class DictionaryController {
 
     @FXML
     public void onBackBtnClicked() {
-        MainApplication.sceneManager.changeSceneToMain();
-        MainApplication.sceneManager.getMainController().rotateWords();
+        SceneManager.changeSceneToMain();
+        SceneManager.mainController.rotateWords();
     }
 
     @FXML

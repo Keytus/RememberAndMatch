@@ -1,30 +1,30 @@
-package com.app.rememberandmatch.service;
+package com.app.rememberandmatch.util;
 
 import com.app.rememberandmatch.MainApplication;
 import com.app.rememberandmatch.controller.DictionaryController;
 import com.app.rememberandmatch.controller.MainController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import lombok.Getter;
+import lombok.experimental.UtilityClass;
 
 import java.io.IOException;
 
-@Getter
+@UtilityClass
 public class SceneManager {
     private final String PATH_TO_MAIN_FXML = "fxml/main-view.fxml";
     private final String PATH_TO_DICTIONARY_FXML = "fxml/dictionary-view.fxml";
-    private Scene mainScene;
-    private Scene dictionaryScene;
-    private MainController mainController;
-    private DictionaryController dictionaryController;
+    public Scene mainScene;
+    public Scene dictionaryScene;
+    public MainController mainController;
+    public DictionaryController dictionaryController;
 
     public void loadScenes() throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource(PATH_TO_MAIN_FXML));
-        this.mainScene = new Scene(fxmlLoader.load());
-        this.mainController = fxmlLoader.getController();
+        mainScene = new Scene(fxmlLoader.load());
+        mainController = fxmlLoader.getController();
         fxmlLoader = new FXMLLoader(MainApplication.class.getResource(PATH_TO_DICTIONARY_FXML));
-        this.dictionaryScene = new Scene(fxmlLoader.load());
-        this.dictionaryController = fxmlLoader.getController();
+        dictionaryScene = new Scene(fxmlLoader.load());
+        dictionaryController = fxmlLoader.getController();
     }
 
     public void changeSceneToMain(){

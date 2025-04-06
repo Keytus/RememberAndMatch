@@ -5,6 +5,7 @@ import com.app.rememberandmatch.exception.NotEnouthWordsException;
 import com.app.rememberandmatch.exception.handler.GlobalExceptionHandler;
 import com.app.rememberandmatch.model.Word;
 import com.app.rememberandmatch.util.FileWorker;
+import com.app.rememberandmatch.util.SceneManager;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
@@ -74,7 +75,7 @@ public class MainController {
 
     @FXML
     public void onDictionaryBtnClicked() {
-        MainApplication.sceneManager.changeSceneToDictionary();
+        SceneManager.changeSceneToDictionary();
     }
 
     public void rotateWords(){
